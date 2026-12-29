@@ -1,0 +1,4308 @@
+{
+  "schema_version": 1,
+  "title": "UFC 4 — клавиши и сочетания",
+  "language": "ru",
+  "sources": [
+    {
+      "id": "ea_pdf",
+      "title": "EA UFC 4 PS4 manual, official PDF",
+      "url": "https://eaassets-a.akamaihd.net/eahelp/manuals/ufc-4-ps4-na.pdf"
+    },
+    {
+      "id": "ea_html",
+      "title": "EA UFC 4 PS4 accessible text manual",
+      "url": "https://www.ea.com/able/resources/ufc/ufc-4/ps4/manual"
+    },
+    {
+      "id": "ea_graphic",
+      "title": "EA UFC 4 stand-up grapple defense control graphic",
+      "url": "https://media.contentapi.ea.com/content/dam/eacom/ea-accessibility/images/2020/08/ufc4-ps4-controls-standup-grapple-defense-picture-2.png"
+    },
+    {
+      "id": "port_runtime",
+      "title": "Native runtime keyboard binding implementation",
+      "url": "https://github.com/XAndromedaXR/PORTHEON/blob/5.1.1/src/runtime_pad.c"
+    },
+    {
+      "id": "combo_examples",
+      "title": "UFC 4 combination examples",
+      "url": "https://outsidergaming.com/ufc-4-complete-combinations-guide-tips-and-tricks-for-combos/"
+    },
+    {
+      "id": "ea_patch7",
+      "title": "UFC 4 update 7.0 — official calf-kick change, preserved explanation and patch notes",
+      "url": "https://www.operationsports.com/ea-sports-ufc-4-patch-7-0-available-today-adds-2-new-fighters-gameplay-updates-patch-notes/",
+      "original_url": "https://www.ea.com/games/ufc/ufc-4/news/ufc-4-patch-notes-6",
+      "published_date": "2021-01-21",
+      "game_version_context": "Introduced in UFC 4 update 7.0; included in installed update 28.00."
+    },
+    {
+      "id": "installed_conor_database",
+      "title": "Installed UFC 4 update 28.00: Conor McGregor featherweight move map",
+      "members": [
+        "ufcglobal-global.ftx",
+        "ufcglobal-fightermoves.ftx"
+      ],
+      "fighter_record": "ConorMcGregor.Fighter",
+      "weight_lb": 145,
+      "chain": [
+        "DefaultMoveMap.VisualMoveMap",
+        "Base_Roster_Striker.VisualMoveMap",
+        "Conor_Mcgregor_MoveMap.VisualMoveMap"
+      ],
+      "evidence_sha256": "2571bfbe869830c72e1aae3f1da0ed888ce661952115f8855d8dd4e7160bdafa"
+    }
+  ],
+  "defaults": {
+    "cross": "Space",
+    "circle": "Left Shift",
+    "square": "E",
+    "triangle": "Q",
+    "l1": "1",
+    "r1": "3",
+    "l2": "R",
+    "r2": "F",
+    "l3": "Z",
+    "r3": "C",
+    "options": "Return",
+    "touchpad": "Tab",
+    "touchpad_right": "Backspace",
+    "up": "I",
+    "down": "K",
+    "left": "J",
+    "right": "L",
+    "move_up": "W",
+    "move_down": "S",
+    "move_left": "A",
+    "move_right": "D",
+    "look_up": "Up",
+    "look_down": "Down",
+    "look_left": "Left",
+    "look_right": "Right"
+  },
+  "stance": {
+    "canonical": "orthodox",
+    "default": "southpaw",
+    "swap": {
+      "square": "triangle",
+      "triangle": "square",
+      "cross": "circle",
+      "circle": "cross"
+    },
+    "labels": {
+      "orthodox": "Правша: левая впереди",
+      "southpaw": "Левша: правая впереди"
+    },
+    "automatic_game_state_detection": false,
+    "instructions": "Менять только семантические инструкции stance_dependent. Физические кнопки редактора и буквальные QTE-значки не переставлять."
+  },
+  "render_model": {
+    "variant_semantics": "variants=ИЛИ; tokens внутри варианта=ОДНОВРЕМЕННО; sequences.steps=ПО ОЧЕРЕДИ",
+    "press_semantics": "hold содержит удерживаемые модификаторы; press=tap/hold задаёт способ ввода остальных tokens. Для чистого блока hold и tokens совпадают. timed — ввод в нужный момент, move — направление, analog — плавное усилие.",
+    "binding_path": "%LOCALAPPDATA%/UFC4Native/bbport.ini",
+    "binding_prefix": "key.",
+    "binding_resolution": "Сначала swap по стойке, затем пользовательские key.<id>; отсутствующий key использует defaults, пустой означает не назначено.",
+    "rebind_persistence": "Штатный runtime читает key.* при старте; сохранение — для следующего запуска игры. Текущую активную и следующую сохранённую раскладки отображать отдельно.",
+    "click_model": "Клик по физической PS-кнопке редактирует её key.<id>; действие/связка пересчитывается из этих ID.",
+    "automatic_input": false,
+    "fighter_catalogue_complete": false
+  },
+  "categories": [
+    {
+      "id": "movement",
+      "label": "Движение"
+    },
+    {
+      "id": "defense",
+      "label": "Защита"
+    },
+    {
+      "id": "standing_basic",
+      "label": "Удары: основа"
+    },
+    {
+      "id": "standing_advanced",
+      "label": "Удары: особые"
+    },
+    {
+      "id": "takedowns",
+      "label": "Тейкдауны"
+    },
+    {
+      "id": "clinch",
+      "label": "Клинч"
+    },
+    {
+      "id": "ground_assist",
+      "label": "Партер: помощь"
+    },
+    {
+      "id": "ground_legacy",
+      "label": "Партер: переходы"
+    },
+    {
+      "id": "ground_strikes",
+      "label": "Партер: удары"
+    },
+    {
+      "id": "submissions",
+      "label": "Сабмишены"
+    },
+    {
+      "id": "system",
+      "label": "Меню"
+    },
+    {
+      "id": "conor",
+      "label": "Макгрегор · 66 кг"
+    }
+  ],
+  "actions": [
+    {
+      "id": "move",
+      "category": "movement",
+      "label": "Перемещение",
+      "variants": [
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "Выберите направление; диагональ — две соседние клавиши."
+    },
+    {
+      "id": "head_movement",
+      "category": "movement",
+      "label": "Уклон головы",
+      "variants": [
+        {
+          "tokens": [
+            "look_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "stance_switch",
+      "category": "movement",
+      "label": "Сменить стойку",
+      "variants": [
+        {
+          "tokens": [
+            "r3"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "Стойку в HUD переключайте отдельно: состояние игры здесь не считывается."
+    },
+    {
+      "id": "block_high",
+      "category": "defense",
+      "label": "Верхний блок",
+      "variants": [
+        {
+          "tokens": [
+            "r2"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "block_low",
+      "category": "defense",
+      "label": "Нижний блок",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r2"
+          ],
+          "hold": [
+            "l2",
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "leg_catch",
+      "category": "defense",
+      "label": "Поймать удар ногой",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r2"
+          ],
+          "hold": [
+            "l2",
+            "r2"
+          ],
+          "press": "timed"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "Нажать в момент удара."
+    },
+    {
+      "id": "feint",
+      "category": "defense",
+      "label": "Отменить начатый удар",
+      "variants": [
+        {
+          "tokens": [
+            "r2"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        10
+      ],
+      "notes": "Во время замаха."
+    },
+    {
+      "id": "block_head_movement",
+      "category": "defense",
+      "label": "Уклон с блоком",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "look_up"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_down"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_left"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_right"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        10
+      ],
+      "notes": ""
+    },
+    {
+      "id": "defend_clinch",
+      "category": "defense",
+      "label": "Защита от клинча",
+      "variants": [
+        {
+          "tokens": [
+            "look_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_graphic",
+      "source_pages": [],
+      "notes": "Движение головы при попытке захвата; конкретное направление зависит от атаки."
+    },
+    {
+      "id": "jab",
+      "category": "standing_basic",
+      "label": "Джеб",
+      "variants": [
+        {
+          "tokens": [
+            "square"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cross_punch",
+      "category": "standing_basic",
+      "label": "Кросс",
+      "variants": [
+        {
+          "tokens": [
+            "triangle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lead_leg_kick",
+      "category": "standing_basic",
+      "label": "Лоукик передней",
+      "variants": [
+        {
+          "tokens": [
+            "cross"
+          ],
+          "hold": [],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "cross"
+          ],
+          "hold": [],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_patch7",
+      "source_pages": [],
+      "notes": "UFC 4 v28.00: коротко — калф-кик по икре; удерживать ударную клавишу — обычный лоукик по бедру. Это два разных варианта, не серия. Кнопки из руководства EA, стр.4; выбор tap/hold обновлён патчем7.0."
+    },
+    {
+      "id": "rear_leg_kick",
+      "category": "standing_basic",
+      "label": "Лоукик задней",
+      "variants": [
+        {
+          "tokens": [
+            "circle"
+          ],
+          "hold": [],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "circle"
+          ],
+          "hold": [],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_patch7",
+      "source_pages": [],
+      "notes": "UFC 4 v28.00: коротко — калф-кик по икре; удерживать ударную клавишу — обычный лоукик по бедру. Это два разных варианта, не серия. Кнопки из руководства EA, стр.4; выбор tap/hold обновлён патчем7.0."
+    },
+    {
+      "id": "lead_hook",
+      "category": "standing_basic",
+      "label": "Хук передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "square"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "rear_hook",
+      "category": "standing_basic",
+      "label": "Хук задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "triangle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lead_uppercut",
+      "category": "standing_basic",
+      "label": "Апперкот передней",
+      "variants": [
+        {
+          "tokens": [
+            "square",
+            "cross"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "rear_uppercut",
+      "category": "standing_basic",
+      "label": "Апперкот задней",
+      "variants": [
+        {
+          "tokens": [
+            "triangle",
+            "circle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lead_body_kick",
+      "category": "standing_basic",
+      "label": "Корпус передней ногой",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "cross"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "rear_body_kick",
+      "category": "standing_basic",
+      "label": "Корпус задней ногой",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "circle"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lead_head_kick",
+      "category": "standing_basic",
+      "label": "Голова передней ногой",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "cross"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "rear_head_kick",
+      "category": "standing_basic",
+      "label": "Голова задней ногой",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "circle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "body_modifier",
+      "category": "standing_basic",
+      "label": "Модификатор корпуса",
+      "variants": [
+        {
+          "tokens": [
+            "l2"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "technical_modifier",
+      "category": "standing_basic",
+      "label": "Технический модификатор",
+      "variants": [
+        {
+          "tokens": [
+            "l1"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "signature_modifier",
+      "category": "standing_basic",
+      "label": "Особый модификатор",
+      "variants": [
+        {
+          "tokens": [
+            "r1"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "body_jab",
+      "category": "standing_basic",
+      "label": "Джеб по корпусу",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "square"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "Базовый удар с модификатором корпуса."
+    },
+    {
+      "id": "body_cross",
+      "category": "standing_basic",
+      "label": "Кросс по корпусу",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "triangle"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "Базовый удар с модификатором корпуса."
+    },
+    {
+      "id": "body_lead_hook",
+      "category": "standing_basic",
+      "label": "Хук передней по корпусу",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "square"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "Хук с модификатором корпуса."
+    },
+    {
+      "id": "body_rear_hook",
+      "category": "standing_basic",
+      "label": "Хук задней по корпусу",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "triangle"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "Хук с модификатором корпуса."
+    },
+    {
+      "id": "clinch_entry",
+      "category": "standing_basic",
+      "label": "Вход в клинч",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": "В таблице EA: R1+Square либо R1+Cross, коротко; текст на стр.11 противоречит ей (удержание Square/Triangle). Проверьте «Список приёмов» выбранного бойца.",
+      "needs_ingame_verification": true,
+      "conflicting_source": "ea_html"
+    },
+    {
+      "id": "taunt",
+      "category": "standing_basic",
+      "label": "Провокация",
+      "variants": [
+        {
+          "tokens": [
+            "up"
+          ],
+          "hold": [],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "down"
+          ],
+          "hold": [],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "left"
+          ],
+          "hold": [],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "right"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        4
+      ],
+      "notes": ""
+    },
+    {
+      "id": "lead_overhand",
+      "category": "standing_advanced",
+      "label": "Оверхенд передней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_overhand",
+      "category": "standing_advanced",
+      "label": "Оверхенд задней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_question_kick",
+      "category": "standing_advanced",
+      "label": "Вопросительный кик передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "cross"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_question_kick",
+      "category": "standing_advanced",
+      "label": "Вопросительный кик задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "circle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_jump_spin_body",
+      "category": "standing_advanced",
+      "label": "Прыжок с разворотом в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "cross"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_switch_body",
+      "category": "standing_advanced",
+      "label": "Свитчкик в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "circle"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_front_kick",
+      "category": "standing_advanced",
+      "label": "Фронткик передней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_front_kick",
+      "category": "standing_advanced",
+      "label": "Фронткик задней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_crane_kick",
+      "category": "standing_advanced",
+      "label": "Прыжковый кик передней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_crane_kick",
+      "category": "standing_advanced",
+      "label": "Прыжковый кик задней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_front_body",
+      "category": "standing_advanced",
+      "label": "Фронткик передней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_front_body",
+      "category": "standing_advanced",
+      "label": "Фронткик задней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_crane_body",
+      "category": "standing_advanced",
+      "label": "Прыжок передней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_crane_body",
+      "category": "standing_advanced",
+      "label": "Прыжок задней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_side_body",
+      "category": "standing_advanced",
+      "label": "Сайдкик передней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "cross"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_side_body",
+      "category": "standing_advanced",
+      "label": "Сайдкик задней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "circle"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_spin_side_body",
+      "category": "standing_advanced",
+      "label": "Разворот передней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "cross"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_spin_side_body",
+      "category": "standing_advanced",
+      "label": "Разворот задней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "circle"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_side_leg",
+      "category": "standing_advanced",
+      "label": "Боковой удар по ноге",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_oblique_leg",
+      "category": "standing_advanced",
+      "label": "Обликкик задней",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "two_touch_kick",
+      "category": "standing_advanced",
+      "label": "Двойной удар с разворотом",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "handplant_body",
+      "category": "standing_advanced",
+      "label": "Кик с опорой на руку",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        5
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_backfist",
+      "category": "standing_advanced",
+      "label": "Бэкфист передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_backfist",
+      "category": "standing_advanced",
+      "label": "Бэкфист задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_heel_spin",
+      "category": "standing_advanced",
+      "label": "Удар пяткой передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_heel_spin",
+      "category": "standing_advanced",
+      "label": "Удар пяткой задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_axe_hook_kick",
+      "category": "standing_advanced",
+      "label": "Хук/экскик передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_axe_hook_kick",
+      "category": "standing_advanced",
+      "label": "Хук/экскик задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_spin_side_head",
+      "category": "standing_advanced",
+      "label": "Разворот задней в голову",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_spin_side_head",
+      "category": "standing_advanced",
+      "label": "Разворот передней в голову",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_superman",
+      "category": "standing_advanced",
+      "label": "Супермен передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "square",
+            "cross"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_superman",
+      "category": "standing_advanced",
+      "label": "Супермен задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "triangle",
+            "circle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_jump_roundhouse",
+      "category": "standing_advanced",
+      "label": "Прыжковый раундкик передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "square",
+            "cross"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_jump_roundhouse",
+      "category": "standing_advanced",
+      "label": "Прыжковый раундкик задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "triangle",
+            "circle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_side_head",
+      "category": "standing_advanced",
+      "label": "Сайдкик передней в голову",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "square",
+            "cross"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_side_head",
+      "category": "standing_advanced",
+      "label": "Сайдкик/ныряющий раундкик задней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "triangle",
+            "circle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_tornado",
+      "category": "standing_advanced",
+      "label": "Торнадо передней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "square",
+            "cross"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_cartwheel",
+      "category": "standing_advanced",
+      "label": "Кик колесом задней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "triangle",
+            "circle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_elbow",
+      "category": "standing_advanced",
+      "label": "Локоть передней",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "square"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_elbow",
+      "category": "standing_advanced",
+      "label": "Локоть задней",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "triangle"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_spin_elbow",
+      "category": "standing_advanced",
+      "label": "Локоть с разворотом передней",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "square"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_spin_elbow",
+      "category": "standing_advanced",
+      "label": "Локоть с разворотом задней",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "triangle"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_knee",
+      "category": "standing_advanced",
+      "label": "Колено передней",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "cross"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "rear_knee",
+      "category": "standing_advanced",
+      "label": "Колено задней",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "circle"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "lead_flying_switch_knee",
+      "category": "standing_advanced",
+      "label": "Свитчколено в прыжке",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "cross"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "flying_knee",
+      "category": "standing_advanced",
+      "label": "Колено в прыжке",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "circle"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        6
+      ],
+      "notes": "Наличие и вариант зависят от бойца, дистанции и позиции."
+    },
+    {
+      "id": "single_leg",
+      "category": "takedowns",
+      "label": "Проход в одну ногу",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "square"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "double_leg",
+      "category": "takedowns",
+      "label": "Проход в две ноги",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "triangle"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "power_single",
+      "category": "takedowns",
+      "label": "Силовой проход в одну",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "square"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "power_double",
+      "category": "takedowns",
+      "label": "Силовой проход в две",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "l1",
+            "triangle"
+          ],
+          "hold": [
+            "l2",
+            "l1"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "drive_takedown",
+      "category": "takedowns",
+      "label": "Довести проход",
+      "variants": [
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": "При продолжающемся проходе."
+    },
+    {
+      "id": "deny_takedown",
+      "category": "takedowns",
+      "label": "Защита от прохода",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r2"
+          ],
+          "hold": [
+            "l2",
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "deny_drive",
+      "category": "takedowns",
+      "label": "Защита от дожима",
+      "variants": [
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": "Совпасть с направлением атакующего."
+    },
+    {
+      "id": "clinch_move",
+      "category": "clinch",
+      "label": "Двигать соперника",
+      "variants": [
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_transition",
+      "category": "clinch",
+      "label": "Сменить захват",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_cage",
+      "category": "clinch",
+      "label": "Переход у сетки",
+      "variants": [
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_trip",
+      "category": "clinch",
+      "label": "Подсечка/бросок",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_block_high",
+      "category": "clinch",
+      "label": "Верхний блок",
+      "variants": [
+        {
+          "tokens": [
+            "r2"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_block_low",
+      "category": "clinch",
+      "label": "Нижний блок",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r2"
+          ],
+          "hold": [
+            "l2",
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_deny_trip",
+      "category": "clinch",
+      "label": "Защита от броска",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r2"
+          ],
+          "hold": [
+            "l2",
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_exit",
+      "category": "clinch",
+      "label": "Выйти из клинча",
+      "variants": [
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": "Отдаляться от соперника."
+    },
+    {
+      "id": "clinch_lead_upper",
+      "category": "clinch",
+      "label": "Апперкот передней",
+      "variants": [
+        {
+          "tokens": [
+            "square"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_rear_upper",
+      "category": "clinch",
+      "label": "Апперкот задней",
+      "variants": [
+        {
+          "tokens": [
+            "triangle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_lead_hook",
+      "category": "clinch",
+      "label": "Хук передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "square"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_rear_hook",
+      "category": "clinch",
+      "label": "Хук задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "triangle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        7
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_lead_elbow",
+      "category": "clinch",
+      "label": "Локоть передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_rear_elbow",
+      "category": "clinch",
+      "label": "Локоть задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_lead_leg_knee",
+      "category": "clinch",
+      "label": "Колено передней по ноге",
+      "variants": [
+        {
+          "tokens": [
+            "cross"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_rear_leg_knee",
+      "category": "clinch",
+      "label": "Колено задней по ноге",
+      "variants": [
+        {
+          "tokens": [
+            "circle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_lead_body_knee",
+      "category": "clinch",
+      "label": "Колено передней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "cross"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_rear_body_knee",
+      "category": "clinch",
+      "label": "Колено задней в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "circle"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_lead_head_knee",
+      "category": "clinch",
+      "label": "Колено передней в голову",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "cross"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_rear_head_knee",
+      "category": "clinch",
+      "label": "Колено задней в голову",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "circle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Зависит от текущего захвата."
+    },
+    {
+      "id": "clinch_body_modifier",
+      "category": "clinch",
+      "label": "Модификатор корпуса",
+      "variants": [
+        {
+          "tokens": [
+            "l2"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_flying_sub",
+      "category": "clinch",
+      "label": "Сабмишен в прыжке",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "l2",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l2",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_deny_flying_sub",
+      "category": "clinch",
+      "label": "Защита от сабмишена в прыжке",
+      "variants": [
+        {
+          "tokens": [
+            "r2"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_single_leg",
+      "category": "clinch",
+      "label": "Проход в одну ногу",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "square"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_double_leg",
+      "category": "clinch",
+      "label": "Проход в две ноги",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "triangle"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "clinch_deny_takedown",
+      "category": "clinch",
+      "label": "Защита от прохода",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r2"
+          ],
+          "hold": [
+            "l2",
+            "r2"
+          ],
+          "press": "hold"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "assist_getup",
+      "category": "ground_assist",
+      "label": "Помощь: встать",
+      "variants": [
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "",
+      "requires_grapple_mode": "assist_or_hybrid"
+    },
+    {
+      "id": "assist_submit",
+      "category": "ground_assist",
+      "label": "Помощь: сабмишен",
+      "variants": [
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "",
+      "requires_grapple_mode": "assist_or_hybrid"
+    },
+    {
+      "id": "assist_gnp",
+      "category": "ground_assist",
+      "label": "Помощь: добивание",
+      "variants": [
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "",
+      "requires_grapple_mode": "assist_or_hybrid"
+    },
+    {
+      "id": "assist_alternate",
+      "category": "ground_assist",
+      "label": "Другие переходы",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "look_up"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l1",
+            "look_left"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l1",
+            "look_right"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Таблица EA указывает правый стик; пояснение на стр.12 — левый. Сверить активный режим.",
+      "requires_grapple_mode": "assist_or_hybrid",
+      "needs_ingame_verification": true
+    },
+    {
+      "id": "ground_deny_transition",
+      "category": "ground_legacy",
+      "label": "Блок перехода/подъёма",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "look_up"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_down"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_left"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_right"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": "Выбрать направление попытки соперника."
+    },
+    {
+      "id": "ground_reversal",
+      "category": "ground_legacy",
+      "label": "Реверс",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "look_up"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "timed"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_down"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "timed"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_left"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "timed"
+        },
+        {
+          "tokens": [
+            "r2",
+            "look_right"
+          ],
+          "hold": [
+            "r2"
+          ],
+          "press": "timed"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        8
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ground_transition",
+      "category": "ground_legacy",
+      "label": "Переход/подъём/свип",
+      "variants": [
+        {
+          "tokens": [
+            "look_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "",
+      "requires_grapple_mode": "legacy_or_hybrid"
+    },
+    {
+      "id": "ground_advanced_position",
+      "category": "ground_legacy",
+      "label": "Продвинутая позиция",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "look_up"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l1",
+            "look_down"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l1",
+            "look_left"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l1",
+            "look_right"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "",
+      "requires_grapple_mode": "legacy_or_hybrid"
+    },
+    {
+      "id": "ground_submit_attempt",
+      "category": "ground_legacy",
+      "label": "Начать сабмишен",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "look_up"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l2",
+            "look_down"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l2",
+            "look_left"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l2",
+            "look_right"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": true,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "",
+      "requires_grapple_mode": "legacy_or_hybrid"
+    },
+    {
+      "id": "ground_lead_straight",
+      "category": "ground_strikes",
+      "label": "Прямой передней",
+      "variants": [
+        {
+          "tokens": [
+            "square"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "Набор зависит от позиции."
+    },
+    {
+      "id": "ground_rear_straight",
+      "category": "ground_strikes",
+      "label": "Прямой задней",
+      "variants": [
+        {
+          "tokens": [
+            "triangle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "Набор зависит от позиции."
+    },
+    {
+      "id": "ground_lead_hook",
+      "category": "ground_strikes",
+      "label": "Хук передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "square"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "Набор зависит от позиции."
+    },
+    {
+      "id": "ground_rear_hook",
+      "category": "ground_strikes",
+      "label": "Хук задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "triangle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "Набор зависит от позиции."
+    },
+    {
+      "id": "ground_lead_elbow",
+      "category": "ground_strikes",
+      "label": "Локоть передней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "square"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "Набор зависит от позиции."
+    },
+    {
+      "id": "ground_rear_elbow",
+      "category": "ground_strikes",
+      "label": "Локоть задней",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "Набор зависит от позиции."
+    },
+    {
+      "id": "ground_body_knees",
+      "category": "ground_strikes",
+      "label": "Колени в корпус",
+      "variants": [
+        {
+          "tokens": [
+            "cross"
+          ],
+          "hold": [],
+          "press": "tap"
+        },
+        {
+          "tokens": [
+            "circle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ground_body_modifier",
+      "category": "ground_strikes",
+      "label": "Модификатор корпуса",
+      "variants": [
+        {
+          "tokens": [
+            "l2"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ground_block_high",
+      "category": "ground_strikes",
+      "label": "Верхний блок",
+      "variants": [
+        {
+          "tokens": [
+            "r2"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": "В таблице указан короткий ввод; контекст определяет защиту."
+    },
+    {
+      "id": "ground_block_low",
+      "category": "ground_strikes",
+      "label": "Нижний блок",
+      "variants": [
+        {
+          "tokens": [
+            "l2",
+            "r2"
+          ],
+          "hold": [
+            "l2"
+          ],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ground_slip",
+      "category": "ground_strikes",
+      "label": "Уклон в партере",
+      "variants": [
+        {
+          "tokens": [
+            "look_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "look_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": ""
+    },
+    {
+      "id": "ground_post",
+      "category": "ground_strikes",
+      "label": "Защита рукой",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "look_left"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "l1",
+            "look_right"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        9
+      ],
+      "notes": ""
+    },
+    {
+      "id": "joint_submit_control",
+      "category": "submissions",
+      "label": "Болевой: вести сектор",
+      "variants": [
+        {
+          "tokens": [
+            "l2"
+          ],
+          "hold": [],
+          "press": "analog"
+        },
+        {
+          "tokens": [
+            "r2"
+          ],
+          "hold": [],
+          "press": "analog"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        12
+      ],
+      "notes": "Плавно управлять сектором. Клавиатурные триггеры цифровые; промежуточное усилие ими недоступно."
+    },
+    {
+      "id": "choke_submit_control",
+      "category": "submissions",
+      "label": "Удушение: вести сектор",
+      "variants": [
+        {
+          "tokens": [
+            "move_up"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_down"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_left"
+          ],
+          "hold": [],
+          "press": "move"
+        },
+        {
+          "tokens": [
+            "move_right"
+          ],
+          "hold": [],
+          "press": "move"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        12
+      ],
+      "notes": "Атакующий совмещает секторы, защищающийся разводит."
+    },
+    {
+      "id": "submission_event_square",
+      "category": "submissions",
+      "label": "Событие: □",
+      "variants": [
+        {
+          "tokens": [
+            "square"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        12
+      ],
+      "notes": "Нажать именно показанный значок; здесь стойка не меняет кнопку."
+    },
+    {
+      "id": "submission_event_triangle",
+      "category": "submissions",
+      "label": "Событие: △",
+      "variants": [
+        {
+          "tokens": [
+            "triangle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        12
+      ],
+      "notes": "Нажать именно показанный значок; здесь стойка не меняет кнопку."
+    },
+    {
+      "id": "submission_event_cross",
+      "category": "submissions",
+      "label": "Событие: ×",
+      "variants": [
+        {
+          "tokens": [
+            "cross"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        12
+      ],
+      "notes": "Нажать именно показанный значок; здесь стойка не меняет кнопку."
+    },
+    {
+      "id": "submission_event_circle",
+      "category": "submissions",
+      "label": "Событие: ○",
+      "variants": [
+        {
+          "tokens": [
+            "circle"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "ea_pdf",
+      "source_pages": [
+        12
+      ],
+      "notes": "Нажать именно показанный значок; здесь стойка не меняет кнопку."
+    },
+    {
+      "id": "pause",
+      "category": "system",
+      "label": "Пауза",
+      "variants": [
+        {
+          "tokens": [
+            "options"
+          ],
+          "hold": [],
+          "press": "tap"
+        }
+      ],
+      "stance_dependent": false,
+      "fighter_dependent": false,
+      "source": "port_runtime",
+      "source_pages": [],
+      "notes": "Порт передаёт Options; отдельная F1-справка — функция помощника."
+    },
+    {
+      "id": "conor_rear_jump_switch",
+      "category": "conor",
+      "label": "Прыжковый кик задней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    },
+    {
+      "id": "conor_lead_jump_switch",
+      "category": "conor",
+      "label": "Прыжковый кик передней",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "circle"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    },
+    {
+      "id": "conor_tornado",
+      "category": "conor",
+      "label": "Торнадо · 360°",
+      "variants": [
+        {
+          "tokens": [
+            "r1",
+            "cross",
+            "square"
+          ],
+          "hold": [
+            "r1"
+          ],
+          "press": "hold",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    },
+    {
+      "id": "conor_rolling_thunder",
+      "category": "conor",
+      "label": "Кувырок · Rolling Thunder",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "circle",
+            "triangle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "hold",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    },
+    {
+      "id": "conor_spin_heel",
+      "category": "conor",
+      "label": "Пяткой с разворота",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "triangle"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "hold",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    },
+    {
+      "id": "conor_handplant_head",
+      "category": "conor",
+      "label": "Кик с опорой на руку",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "r1",
+            "cross"
+          ],
+          "hold": [
+            "l1",
+            "r1"
+          ],
+          "press": "hold",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    },
+    {
+      "id": "conor_flying_knee",
+      "category": "conor",
+      "label": "Колено в прыжке",
+      "variants": [
+        {
+          "tokens": [
+            "r2",
+            "l1",
+            "circle"
+          ],
+          "hold": [
+            "r2",
+            "l1"
+          ],
+          "press": "tap",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    },
+    {
+      "id": "conor_superman",
+      "category": "conor",
+      "label": "Супермен · рукой",
+      "variants": [
+        {
+          "tokens": [
+            "l1",
+            "circle",
+            "triangle"
+          ],
+          "hold": [
+            "l1"
+          ],
+          "press": "tap",
+          "note": "Модификаторы держи. Ударные клавиши нажми вместе: удержание только для пометки «Держи»."
+        }
+      ],
+      "stance_dependent": true,
+      "fighter_dependent": true,
+      "needs_ingame_verification": true,
+      "notes": "Подтверждено в базе установленной UFC 4, update 28.00: Макгрегор, полулёгкий вес 145 lb, исходная стойка левши. Ввод проверен по базе и руководству; исполнение в бою остаётся ручной проверкой.",
+      "source_pages": [
+        5,
+        6
+      ],
+      "fighter_scope": {
+        "fighter_record": "ConorMcGregor.Fighter",
+        "weight_lb": 145,
+        "id": "135",
+        "gameplay_id": "192"
+      },
+      "availability_source": "installed_conor_database"
+    }
+  ],
+  "sequences": [
+    {
+      "id": "one_two",
+      "label": "Джеб → кросс",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "jab",
+        "cross_punch"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    },
+    {
+      "id": "double_jab_cross",
+      "label": "Джеб → джеб → кросс",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "jab",
+        "jab",
+        "cross_punch"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    },
+    {
+      "id": "jab_low_kick",
+      "label": "Джеб → задний лоукик",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "jab",
+        "rear_leg_kick"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    },
+    {
+      "id": "jab_upper_hook",
+      "label": "Джеб → задний апперкот → передний хук",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "jab",
+        "rear_uppercut",
+        "lead_hook"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    },
+    {
+      "id": "jab_cross_upper",
+      "label": "Джеб → кросс → передний апперкот",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "jab",
+        "cross_punch",
+        "lead_uppercut"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    },
+    {
+      "id": "cross_upper_cross",
+      "label": "Кросс → передний апперкот → кросс",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "cross_punch",
+        "lead_uppercut",
+        "cross_punch"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    },
+    {
+      "id": "low_kick_cross",
+      "label": "Передний лоукик → кросс",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "lead_leg_kick",
+        "cross_punch"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    },
+    {
+      "id": "body_hooks_head",
+      "label": "Передний хук в корпус → задний в корпус → передний в голову",
+      "category": "sequences",
+      "press": "sequence",
+      "steps": [
+        "body_lead_hook",
+        "body_rear_hook",
+        "lead_hook"
+      ],
+      "source": "combo_examples",
+      "verified_inputs": true,
+      "verified_for_current_fighter": false,
+      "fighter_dependent": true,
+      "notes": "Нажимать последовательно. Сверьте доступные быстрые связки в списке приёмов бойца; это примеры, не полный набор Конора."
+    }
+  ],
+  "quality_notes": [
+    {
+      "issue": "HTML transcription",
+      "resolution": "По PDF исправлены задний фронткик, задний локоть с разворотом, переднее колено, задний хук в клинче, колени в корпус в клинче, направления продвинутых позиций и колени в партере."
+    },
+    {
+      "issue": "Clinch entry",
+      "resolution": "Противоречие таблицы и пояснения EA сохранено как needs_ingame_verification; автоматически не выполнять."
+    },
+    {
+      "issue": "Grapple Assist alternate",
+      "resolution": "EA расходится в указании стика. Строка помечена; не скрывать оговорку."
+    },
+    {
+      "issue": "Fighter and patches",
+      "resolution": "Официальная базовая таблица может отличаться в отдельных приёмах обновлённой версии 28.00; доступность проверять в игре."
+    },
+    {
+      "issue": "Completeness",
+      "resolution": "Покрыты разделы официальной инструкции и ограниченные примеры последовательностей. Индивидуальные деревья комбо, звёзды навыков и тайминги из файлов игры не извлекались."
+    }
+  ]
+}
